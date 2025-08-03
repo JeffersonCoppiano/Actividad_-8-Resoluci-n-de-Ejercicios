@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Gestión de Inventario 2025</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Sistema Gestión de Inventario FERRETERIA 2025</h1>
+    <div class="button-container">
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="openModal('newItemModal')">Registrar Nuevo Artículo</button>
+                </a>
+            </div>
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="openModal('manageItemModal')">Actualizar Artículo</button>
+                </a>
+            </div>
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="openModal('queryItemModal')">Consultar Artículo</button>
+                </a>
+            </div>
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="openModal('deleteItemModal')">Eliminar Artículo</button>
+                </a>
+            </div>
+             <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="openModal('manageItemModal')">Gestionar Artículo</button>
+                </a>
+            </div>
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="exportToExcel()">Exportar a Excel</button>
+                </a>
+            </div>
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="openModal('importExcelModal')">Importar de Excel</button>
+                </a>
+            </div>
+            <div class="servicio">
+                <img src="3804279.png">
+                <button onclick="createQuotation()">Crear Cotización</button>
+                </a>
+            </div>
+    </div>
+    <!-- Modal: Ingresar Nuevo Artículo -->
+    <div id="newItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('newItemModal')">&times;</span>
+            <h2>registra  Nuevo Artículo</h2>
+            <form id="newItemForm">
+                <input type="text" id="itemID" placeholder="Código ID" required>
+                <input type="text" id="description" placeholder="Descripción" required>
+                <input type="number" id="stockReal" placeholder="Cantidad en Stock Real" required>
+                <button type="submit">Agregar Artículo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Gestionar Artículo -->
+    <div id="manageItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('manageItemModal')">&times;</span>
+            <h2>Actualizar Artículo</h2>
+            <form id="manageItemForm">
+                <input type="text" id="manageItemID" placeholder="Código ID" list="manageItemList" required>
+                <datalist id="manageItemList"></datalist>
+                <input type="number" id="stockChange" placeholder="Cambiar Stock (positivo/negativo)">
+                <input type="number" id="reserveStock" placeholder="Cambiar Reserva (positivo/negativo)">
+                <button type="submit">Actualizar Artículo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Consultar Artículo -->
+    <div id="queryItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('queryItemModal')">&times;</span>
+            <h2>Consultar Artículo</h2>
+            <form id="queryItemForm">
+                <input type="text" id="queryItemID" placeholder="Código ID" list="queryItemList" required>
+                <datalist id="queryItemList"></datalist>
+                <button type="submit">Consultar</button>
+            </form>
+            <div id="itemInfo"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Eliminar Artículo -->
+    <div id="deleteItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('deleteItemModal')">&times;</span>
+            <h2>Eliminar Artículo</h2>
+            <form id="deleteItemForm">
+                <input type="text" id="deleteItemID" placeholder="Código ID a eliminar" required>
+                <button type="submit">Eliminar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Importar de Excel -->
+    <div id="importExcelModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('importExcelModal')">&times;</span>
+            <h2>Importar desde Excel</h2>
+            <input type="file" id="importFile" accept=".xlsx, .xls">
+            <button onclick="importFromExcel()">Importar</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+    <footer>
+        <p>&copy; 2025 Jefferson Copppiano. Todos los derechos reservados.</p>
+        <p>Creado por: Jefferson Copppiano</p>
+        <p>Contacto: <a href="mailto:ccoppiano8992@utm.edu.ec">ccoppiano8992@utm.edu.ec</a></p>
+    </footer>
+</body>
+</html>
+
+<script>
+document.getElementById('formulario').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const datos = Object.fromEntries(new FormData(e.target));
+  const res = await fetch('/api/articulos/registrar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  });
+  const texto = await res.text();
+  alert(texto);
+});
+</script>
+

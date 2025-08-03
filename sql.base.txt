@@ -1,0 +1,83 @@
+-- Crear base de datos
+CREATE DATABASE IF NOT EXISTS inventario_db;
+
+-- Usar base de datos
+USE inventario_db;
+
+-- Crear tabla de artículos
+CREATE TABLE IF NOT EXISTS articulos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(50) NOT NULL UNIQUE,          -- Código único del producto
+    descripcion TEXT NOT NULL,                   -- Descripción del artículo
+    stock_real INT NOT NULL,                     -- Cantidad en stock
+    reserva INT DEFAULT 0,                       -- Cantidad reservada (opcional)
+    fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP -- Fecha automática de registro
+);
+   INSERT INTO articulos (codigo, descripcion, stock_real, reserva)
+VALUES 
+('A001', 'Clavos de acero 2"', 100, 10),
+('A002', 'Martillo de goma', 50, 5),
+('A003', 'Destornillador estrella', 80, 0);
+Estructura Completa de la Base de Datos
+Tabla: Artículos
+
+id (INT, CLAVE PRIMARIA, INCREMENTO AUTOMÁTICO)
+codigo_id (VARCHAR(50), ÚNICO, NO NULO)
+descripción (VARCHAR(255), NOT NULL)
+stock_real (INT, NO NULO)
+stock_reservado (INT, PREDETERMINADO 0)
+precio_unitario (DECIMAL(10, 2), NOT NULL)
+fecha_creacion (DATETIME, DEFAULT CURRENT_TIMESTAMP)
+Tabla: Proveedores
+
+id (INT, CLAVE PRIMARIA, INCREMENTO AUTOMÁTICO)
+nombre (VARCHAR(255), NOT NULL)
+contacto (VARCHAR(255))
+teléfono (VARCHAR(20))
+correo electrónico (VARCHAR(100))
+Tabla: Compras
+
+id (INT, CLAVE PRIMARIA, INCREMENTO AUTOMÁTICO)
+codigo_id (VARCHAR(50), FOREIGN KEY que referencia a Artículos(codigo_id))
+proveedor_id (INT, FOREIGN KEY que referencia a Proveedores(id))
+cantidad (INT, NO NULL)
+precio_total (DECIMAL(10, 2), NO NULO)
+fecha_compra (DATETIME, PREDETERMINADO CURRENT_TIMESTAMP)
+Tabla: Ventas
+
+id (INT, CLAVE PRIMARIA, INCREMENTO AUTOMÁTICO)
+codigo_id (VARCHAR(50), FOREIGN KEY que referencia a Artículos(codigo_id))
+cantidad (INT, NO NULL)
+precio_total (DECIMAL(10, 2), NO NULO)
+fecha_venta (DATETIME, DEFAULT CURRENT_TIMESTAMP)
+Tabla: Cotizaciones
+
+id (INT, CLAVE PRIMARIA, INCREMENTO AUTOMÁTICO)
+codigo_id (VARCHAR(50), FOREIGN KEY que referencia a Artículos(codigo_id))
+fecha (FECHA Y HORA, MARCA DE TIEMPO ACTUAL PREDETERMINADA)
+cantidad (INT, NO NULL)
+precio_unitario (DECIMAL(10, 2), NOT NULL)   
+Insertar un nuevo artículo:
+INSERT INTO Artículos (codigo_id, descripcion, stock_real, precio_unitario) 
+VALUES ('A001', 'Martillo', 100, 15.50);
+Actualizar stock de un artículo:
+UPDATE Artículos 
+SET stock_real = stock_real + 10 
+WHERE codigo_id = 'A001';
+Consultar un artículo:
+Correr
+Copiar código
+SELECT * FROM Artículos 
+WHERE codigo_id = 'A001';
+
+Eliminar un artículo:
+
+DELETE FROM Artículos 
+WHERE codigo_id = 'A001'; Registrar una compra:
+Copiar código
+INSERT INTO Compras (codigo_id, proveedor_id, cantidad, precio_total) 
+VALUES ('A001', 1, 50, 750.00);
+Registrar una venta:
+Copiar código
+INSERT INTO Ventas (codigo_id, cantidad, precio_total) 
+VALUES ('A001', 5, 77.50);
